@@ -2,6 +2,7 @@ import { imageURL } from "@/lib/imageURL";
 import { type GET_ALL_POSTS_QUERY_DESC_RESULT } from "@/sanity.types";
 import RSS from "rss";
 import { toHTML } from "@portabletext/to-html";
+import { renderMarkdownToHtml } from "@/lib/markdown";
 
 export default async function generateRssFeed(
   allPosts: NonNullable<GET_ALL_POSTS_QUERY_DESC_RESULT>,
@@ -24,7 +25,7 @@ export default async function generateRssFeed(
   const feed = new RSS(feedOptions);
 
   // Add each individual post to the feed.
-  allPosts.map((post) => {
+  for (const post of allPosts) {
     feed.item({
       title: post.title || "",
       description: post.description || "",
@@ -41,42 +42,44 @@ export default async function generateRssFeed(
       categories: post.seo?.metaKeywords,
       custom_elements: [
         {
-          "content:encoded": post.body
-            ? toHTML(post.body, {
-                components: {
-                  types: {
-                    image: ({ value }) => {
-                      const caption = value.caption
-                        ? `<figcaption>${value.caption}</figcaption>`
-                        : "";
+          "content:encoded": post.content
+            ? await renderMarkdownToHtml(post.content)
+            : post.body
+              ? toHTML(post.body, {
+                  components: {
+                    types: {
+                      image: ({ value }) => {
+                        const caption = value.caption
+                          ? `<figcaption>${value.caption}</figcaption>`
+                          : "";
 
-                      return `<figure><img src="${imageURL(value).format("png").url()}" alt="${value.alt || ""}"/>${caption}</figure>`;
-                    },
-                    code: ({ value }) => {
-                      return `<pre><code>${value.code}</code></pre>`;
-                    },
-                    callout: ({ value }) => {
-                      const title = value.title
-                        ? `<strong>${value.title}</strong>`
-                        : "";
+                        return `<figure><img src="${imageURL(value).format("png").url()}" alt="${value.alt || ""}"/>${caption}</figure>`;
+                      },
+                      code: ({ value }) => {
+                        return `<pre><code>${value.code}</code></pre>`;
+                      },
+                      callout: ({ value }) => {
+                        const title = value.title
+                          ? `<strong>${value.title}</strong>`
+                          : "";
 
-                      return `<aside><p>${title}</p><p>${value.body || ""}</p></aside>`;
+                        return `<aside><p>${title}</p><p>${value.body || ""}</p></aside>`;
+                      },
+                    },
+                    marks: {
+                      code: ({ children }) => `<code>${children}</code>`,
+                    },
+                    block: {
+                      blockquote: ({ children }) =>
+                        `<blockquote>${children}</blockquote>`,
                     },
                   },
-                  marks: {
-                    code: ({ children }) => `<code>${children}</code>`,
-                  },
-                  block: {
-                    blockquote: ({ children }) =>
-                      `<blockquote>${children}</blockquote>`,
-                  },
-                },
-              })
-            : "",
+                })
+              : "",
         },
       ],
     });
-  });
+  }
 
   // Write the RSS feed to a file as XML.
   return feed.xml({ indent: true });

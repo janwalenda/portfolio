@@ -92,7 +92,6 @@ const homepageQuery = defineQuery(`
 export async function getHomepage() {
   const { data } = await sanityFetch({
     query: homepageQuery,
-    perspective: "published",
   });
 
   return data;

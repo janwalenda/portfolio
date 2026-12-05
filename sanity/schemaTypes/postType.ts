@@ -54,8 +54,22 @@ export const postType = defineType({
       type: "datetime",
     }),
     defineField({
+      name: "content",
+      title: "Content",
+      type: "markdown",
+      description:
+        'GitHub-flavored Markdown. Supports YAML frontmatter (e.g. "toc: false"), callouts ("> [!NOTE]", "> [!TIP]", "> [!WARNING]") and ```mermaid diagrams.',
+    }),
+    defineField({
       name: "body",
+      title: "Body (legacy)",
       type: "blockContent",
+      readOnly: true,
+      hidden: ({ document }) => !document?.body,
+      deprecated: {
+        reason:
+          "Replaced by the Markdown field Content. Kept until the migration has been verified.",
+      },
     }),
     defineField({
       name: "seo",

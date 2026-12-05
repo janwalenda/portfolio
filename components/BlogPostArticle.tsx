@@ -1,5 +1,6 @@
 import { type POST_BY_SLUG_QUERY_RESULT } from "@/sanity.types";
 import Image from "@/components/Image";
+import MarkdownProse from "@/components/MarkdownProse";
 import Prose from "@/components/Prose";
 import { H1 } from "./ui/heading";
 
@@ -39,7 +40,11 @@ export default function BlogPostArticle({
             <div />
           </div>
         )}
-        <Prose body={post.body} />
+        {post.content ? (
+          <MarkdownProse source={post.content} />
+        ) : (
+          <Prose body={post.body} />
+        )}
       </div>
     </div>
   );

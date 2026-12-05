@@ -277,6 +277,7 @@ export type Post = {
     } & CategoryReference
   >;
   publishedAt?: string;
+  content?: Markdown;
   body?: BlockContent;
   seo?: Seo;
 };
@@ -317,6 +318,8 @@ export type BlockContent = Array<
       _key: string;
     }
 >;
+
+export type Markdown = string;
 
 export type Slug = {
   _type: "slug";
@@ -522,6 +525,44 @@ export type Callout = {
   body?: string;
 };
 
+export type SanityReleaseMetadata = {
+  _type: "sanity.releaseMetadata";
+  title?: string;
+  description?: string;
+  releaseType?: "asap" | "scheduled" | "undecided";
+  intendedPublishAt?: string;
+  cardinality?: "many" | "one";
+};
+
+export type SystemRelease = {
+  _id: string;
+  _type: "system.release";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  state?:
+    | "active"
+    | "archiving"
+    | "unarchiving"
+    | "archived"
+    | "published"
+    | "publishing"
+    | "scheduled"
+    | "scheduling";
+  error?: {
+    message?: string;
+  };
+  publishAt?: string;
+  publishedAt?: string;
+  metadata?: SanityReleaseMetadata;
+  finalDocumentStates?: Array<{
+    id?: string;
+    _key: string;
+  }>;
+  userId?: string;
+};
+
 export type Code = {
   _type: "code";
   language?: string;
@@ -563,6 +604,7 @@ export type SanityImageMetadata = {
   palette?: SanityImagePalette;
   lqip?: string;
   blurHash?: string;
+  thumbHash?: string;
   hasAlpha?: boolean;
   isOpaque?: boolean;
 };
@@ -649,6 +691,7 @@ export type AllSanitySchemaTypes =
   | CategoryReference
   | Post
   | BlockContent
+  | Markdown
   | Slug
   | Author
   | Category
@@ -662,6 +705,8 @@ export type AllSanitySchemaTypes =
   | SplitImage
   | SiteSettings
   | Callout
+  | SanityReleaseMetadata
+  | SystemRelease
   | Code
   | SanityImagePaletteSwatch
   | SanityImagePalette
@@ -699,6 +744,7 @@ export type GET_ALL_POSTS_QUERY_ASC_RESULT = Array<{
     } & CategoryReference
   >;
   publishedAt?: string;
+  content?: Markdown;
   body?: BlockContent;
   seo?: Seo;
 }>;
@@ -730,6 +776,7 @@ export type GET_ALL_POSTS_QUERY_DESC_RESULT = Array<{
     } & CategoryReference
   >;
   publishedAt?: string;
+  content?: Markdown;
   body?: BlockContent;
   seo?: Seo;
 }>;
@@ -761,6 +808,7 @@ export type POST_BY_SLUG_QUERY_RESULT = {
     } & CategoryReference
   >;
   publishedAt?: string;
+  content?: Markdown;
   body?: BlockContent;
   seo?: Seo;
 } | null;

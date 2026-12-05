@@ -1,6 +1,7 @@
 "use client";
 
 import { Icon } from "@iconify/react";
+import { type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const toneStyles = {
@@ -17,14 +18,20 @@ const toneIcons = {
 
 type CalloutTone = keyof typeof toneStyles;
 
+/**
+ * Renders either a Portable Text `callout` value (plain-text body) or rich
+ * children, e.g. from a Markdown `> [!NOTE]` callout.
+ */
 export default function Callout({
   value,
+  children,
 }: {
   value: {
     tone?: CalloutTone;
     title?: string;
     body?: string;
   };
+  children?: ReactNode;
 }) {
   const tone = value.tone && value.tone in toneStyles ? value.tone : "info";
 
@@ -37,9 +44,12 @@ export default function Callout({
       role="note"
     >
       <Icon icon={toneIcons[tone]} className="mt-0.5 size-5 shrink-0" />
-      <div className="space-y-1">
+      <div className="min-w-0 space-y-1">
         {value.title && <p className="font-semibold">{value.title}</p>}
         {value.body && <p className="text-sm leading-relaxed">{value.body}</p>}
+        {children && (
+          <div className="text-sm leading-relaxed [&>*]:my-1">{children}</div>
+        )}
       </div>
     </aside>
   );

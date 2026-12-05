@@ -85,3 +85,10 @@
   --color-wheat: #ffe8c2ff;
   --color-sandy-brown: #f0a868ff;
 }
+
+/* Shiki renders light colors inline and dark colors as CSS variables. */
+[data-theme="dark"] .shiki,
+[data-theme="dark"] .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}

@@ -10,7 +10,6 @@ export async function getAllPages() {
   try {
     const pages = await sanityFetch({
       query: GET_ALL_PAGES_QUERY,
-      perspective: "published",
     });
 
     return pages.data || [];

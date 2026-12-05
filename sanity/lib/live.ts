@@ -19,13 +19,16 @@ export const { SanityLive } = live;
 /**
  * Fetches content via Sanity Live with stega encoding disabled.
  *
- * Since next-sanity 13, `sanityFetch` also stega-encodes results fetched with
- * the `published` perspective while draft mode is enabled. The encoded strings
- * carry invisible characters that break string comparisons (e.g. technology
- * levels), page titles, meta tags and JSON-LD. Disabling stega keeps the
- * behavior from before the upgrade and returns the plain TypeGen result types.
- * Visual Editing overlays need stega; enabling them requires `stegaClean()`
- * wherever strings are compared or used outside rendered text.
+ * While draft mode is enabled, `sanityFetch` stega-encodes its results. The
+ * encoded strings carry invisible characters that break string comparisons
+ * (e.g. technology levels), page titles, meta tags and JSON-LD. Disabling stega
+ * avoids that and returns the plain TypeGen result types. Visual Editing
+ * overlays need stega; enabling them requires `stegaClean()` wherever strings
+ * are compared or used outside rendered text.
+ *
+ * Callers should not pass `perspective`: next-sanity then fetches published
+ * content for visitors and the perspective chosen in the Studio (drafts by
+ * default) while draft mode is enabled, so the preview shows unpublished edits.
  *
  * It also opts the calling route into request-time rendering, which replaces
  * the `fetchOptions: { revalidate: 0 }` option that next-sanity 13 removed, so

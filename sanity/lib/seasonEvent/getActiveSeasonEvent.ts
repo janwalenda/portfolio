@@ -11,7 +11,6 @@ export async function getActiveSeasonEventById(id: string) {
   try {
     const seasonEvent = await sanityFetch({
       query: GET_ACTIVE_SEASON_EVENT_BY_ID,
-      perspective: "published",
       params: {
         id,
       },
