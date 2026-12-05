@@ -13,14 +13,19 @@ alwaysApply: true
 
 ## Branch naming
 
-- Features: `feat/<short-slug>` (e.g. `feat/goatcounter-analytics`)
-- Fixes: `fix/<short-slug>` (e.g. `fix/a11y-p0-p1-audit`)
-- Hotfixes against production: `hotfix/<semver>` (e.g. `hotfix/1.2.2`)
+Standard GitFlow prefixes:
+
+- Features: `feature/<short-slug>` (from `develop`, back into `develop`)
+- Bugfixes: `bugfix/<short-slug>` (from `develop`, back into `develop`)
+- Releases: `release/<semver>` (from `develop`, into `main` + back into `develop`)
+- Hotfixes against production: `hotfix/<semver>` (from `main`, into `main` + `develop`)
+
+Older branches use `feat/` and `fix/`; use the standard prefixes for new work.
 
 ## Day-to-day work
 
 1. `git checkout develop && git pull origin develop`
-2. `git checkout -b feat/…` or `fix/…`
+2. `git checkout -b feature/…` or `bugfix/…`
 3. Commit with conventional, concise messages (focus on why).
 4. Push the branch; open PRs with **base `develop`** (not `main`).
 5. Merge into `develop` (merge commit with `--no-ff` is fine and matches history).
@@ -53,4 +58,5 @@ Bump **patch** for hotfixes/formatting; **minor** for features (a11y, analytics,
 
 - Ask before force-push; never force-push `main`/`develop` unless the user explicitly requests it.
 - `gh` PRs for features: `--base develop`. Release PRs `develop` → `main` only when asked to release.
-- Run lint/prettier (`npm run lint`, `npm run format:check`) before pushing release-bound commits — Netlify `prebuild` enforces them.
+- Run lint/prettier (`npm run lint`, `npm run format:check`) before **every** push. A Husky `pre-push` hook enforces this; never bypass it with `--no-verify`. Netlify `prebuild` enforces them again.
+- Write all documentation, comments, commit messages and PR texts in **English**.
