@@ -1,5 +1,6 @@
 import { defineQuery } from "next-sanity";
 import { sanityFetch } from "../live";
+import { unstable_rethrow } from "next/navigation";
 
 const GET_ALL_POSTS_QUERY_ASC = defineQuery(`
   *[_type == "post"] | order(publishedAt asc)
@@ -21,6 +22,8 @@ export async function getAllPosts(direction: "asc" | "desc" = "asc") {
 
     return posts.data || [];
   } catch (error) {
+    unstable_rethrow(error);
+
     console.error("Error fetching posts:", error);
 
     return [];

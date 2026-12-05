@@ -1,5 +1,5 @@
 // ./src/sanity/schemaTypes/category.ts
-import { TagIcon } from "@sanity/icons";
+import { TagIcon } from "@sanity/icons/Tag";
 import { defineField, defineType } from "sanity";
 
 export const categoryType = defineType({

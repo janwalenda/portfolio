@@ -1,5 +1,6 @@
 import { defineQuery } from "next-sanity";
 import { sanityFetch } from "../live";
+import { unstable_rethrow } from "next/navigation";
 
 export async function getLinks() {
   const GET_LINKS_QUERY = defineQuery(`
@@ -16,6 +17,8 @@ export async function getLinks() {
 
     return links.data || null;
   } catch (error) {
+    unstable_rethrow(error);
+
     console.error("Error fetching links:", error);
 
     return null;

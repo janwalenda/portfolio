@@ -1,5 +1,6 @@
 import { defineQuery } from "next-sanity";
 import { sanityFetch } from "../live";
+import { unstable_rethrow } from "next/navigation";
 
 export const GET_CONFIG_QUERY = defineQuery(`
   *[
@@ -34,6 +35,8 @@ export async function getConfig() {
 
     return config.data || null;
   } catch (error) {
+    unstable_rethrow(error);
+
     console.error("Error fetching config:", error);
 
     return null;

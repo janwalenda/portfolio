@@ -1,5 +1,6 @@
 import { defineQuery } from "next-sanity";
 import { sanityFetch } from "../live";
+import { unstable_rethrow } from "next/navigation";
 import { isActiveSeasonEvent } from "@/lib/isActiveSeasonEvent";
 
 const GET_ACTIVE_SEASON_EVENT_BY_ID = defineQuery(`
@@ -21,6 +22,8 @@ export async function getActiveSeasonEventById(id: string) {
 
     return seasonEvent.data;
   } catch (error) {
+    unstable_rethrow(error);
+
     console.error("Error fetching season event by id:", error);
 
     return null;
