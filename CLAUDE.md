@@ -20,6 +20,7 @@ Follow `.cursor/rules/git-flow.mdc`. In short:
 - `develop` is the integration branch; `main` is production and only receives release or hotfix merges.
 - Branch prefixes: `feature/`, `bugfix/` (from `develop`), `release/<semver>` (from `develop`), `hotfix/<semver>` (from `main`).
 - Never commit directly to `main`. PRs for features and bugfixes target `develop`.
+- Always **squash-merge** topic branches into `develop`. Only the release merge `develop` → `main` uses `--no-ff`, so both branches stay in sync.
 
 ## Quality gate
 

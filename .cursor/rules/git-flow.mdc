@@ -28,7 +28,10 @@ Older branches use `feat/` and `fix/`; use the standard prefixes for new work.
 2. `git checkout -b feature/…` or `bugfix/…`
 3. Commit with conventional, concise messages (focus on why).
 4. Push the branch; open PRs with **base `develop`** (not `main`).
-5. Merge into `develop` (merge commit with `--no-ff` is fine and matches history).
+5. **Squash-merge** into `develop`, always:
+   `git checkout develop && git pull origin develop && git merge --squash <branch> && git commit`
+   Use one conventional commit message that summarizes the branch (e.g. `feat: …`, `fix: …`, `chore(deps): …`). On GitHub, use "Squash and merge" (`merge_method=squash`).
+6. Delete the topic branch afterwards (locally and on `origin`): after a squash merge, `git branch -d` reports it as unmerged, so use `git branch -D` once the squash commit is pushed.
 
 Do **not** commit directly to `main`. Do **not** use `main` as the base for normal feature PRs.
 
@@ -49,11 +52,10 @@ When the user asks to release:
 
 1. Ensure `develop` is clean and pushed.
 2. **Run the pre-deploy quality gate** (`npm run lint` && `npm run format:check`) on the commit that will become the release — abort if either fails.
-3. On `develop`, optionally:  
-   `git merge --no-ff <branch> -m "merge: prepare X.Y.Z release from <topic>"`  
-   (if the work is not already on `develop`).
+3. If the work is not already on `develop`, squash-merge it first:
+   `git merge --squash <branch> && git commit -m "<type>: <summary> (prepare X.Y.Z)"`
 4. `git checkout main && git pull`
-5. `git merge --no-ff develop -m "release: X.Y.Z"`
+5. `git merge --no-ff develop -m "release: X.Y.Z"` — the release merge `develop` → `main` is the **only** non-squash merge: squashing it would give `main` commits that `develop` does not contain, so the two branches would diverge and every later release would conflict.
 6. `git tag -a X.Y.Z -m "X.Y.Z"`
 7. `git push origin main && git push origin X.Y.Z` (and `develop` if it moved).
 
@@ -62,14 +64,15 @@ Bump **patch** for hotfixes/formatting; **minor** for features (a11y, analytics,
 ## Hotfix already on `main`
 
 1. Branch `hotfix/X.Y.Z` from `main` (or from `develop` if it already contains the fix).
-2. Fix → merge into `develop` with `merge: prepare X.Y.Z release from …`
-3. Merge `develop` → `main` as `release: X.Y.Z`, tag, push.
+2. Fix → squash-merge into `develop` (`fix: … (prepare X.Y.Z)`).
+3. Merge `develop` → `main` as `release: X.Y.Z` (`--no-ff`, see above), tag, push.
 4. Keep `develop` and `main` aligned after the release.
 
 ## Agent reminders
 
 - Ask before force-push; never force-push `main`/`develop` unless the user explicitly requests it.
 - `gh` PRs for features: `--base develop`. Release PRs `develop` → `main` only when asked to release.
+- Always squash-merge `feature/`, `bugfix/` and `hotfix/` branches into `develop`; only `develop` → `main` releases use `--no-ff`.
 - **Never skip the pre-deploy quality gate** (lint + prettier) before a release or production push.
 - Run lint/prettier (`npm run lint`, `npm run format:check`) before **every** push. A Husky `pre-push` hook enforces this; never bypass it with `--no-verify`. Netlify `prebuild` enforces them again.
 - Write all documentation, comments, commit messages and PR texts in **English**.
