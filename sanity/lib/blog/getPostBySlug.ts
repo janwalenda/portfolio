@@ -1,5 +1,6 @@
 import { defineQuery } from "next-sanity";
 import { sanityFetch } from "../live";
+import { unstable_rethrow } from "next/navigation";
 
 export async function getPostBySlug(slug: string) {
   const POST_BY_SLUG_QUERY = defineQuery(`
@@ -19,6 +20,8 @@ export async function getPostBySlug(slug: string) {
 
     return post.data || null;
   } catch (error) {
+    unstable_rethrow(error);
+
     console.error("Error fetching post by slug", error);
 
     return null;

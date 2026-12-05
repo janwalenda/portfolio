@@ -1,8 +1,10 @@
 import { client } from "@/sanity/lib/client";
-import imageUrlBuilder from "@sanity/image-url";
-import { type SanityImageSource } from "@sanity/image-url/lib/types/types";
+import {
+  createImageUrlBuilder,
+  type SanityImageSource,
+} from "@sanity/image-url";
 
-const builder = imageUrlBuilder(client);
+const builder = createImageUrlBuilder(client);
 
 export function imageURL(source: SanityImageSource) {
   return builder.image(source);

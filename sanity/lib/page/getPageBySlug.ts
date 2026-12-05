@@ -1,5 +1,6 @@
 import { defineQuery } from "next-sanity";
 import { sanityFetch } from "../live";
+import { unstable_rethrow } from "next/navigation";
 
 const GET_PAGE_DATA_BY_SLUG_QUERY = defineQuery(`
     *[_type == "page" && slug.current == $slug][0]{
@@ -47,6 +48,8 @@ export async function getPageBySlug(slug: string) {
 
     return page.data || null;
   } catch (error) {
+    unstable_rethrow(error);
+
     console.error("Error fetching page by slug:", error);
 
     return null;

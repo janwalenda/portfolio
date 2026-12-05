@@ -1,6 +1,6 @@
 import { imageURL } from "@/lib/imageURL";
 import NextImage, { type ImageProps as NextImageProps } from "next/image";
-import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
+import type { SanityImageSource } from "@sanity/image-url";
 
 type ImageProps = Omit<NextImageProps, "src"> & {
   src: SanityImageSource;
