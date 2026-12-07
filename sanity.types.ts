@@ -15,6 +15,40 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type ThemeColors = {
+  _type: "themeColors";
+  base100?: string;
+  base200?: string;
+  base300?: string;
+  baseContent?: string;
+  primary?: string;
+  primaryContent?: string;
+  secondary?: string;
+  secondaryContent?: string;
+  accent?: string;
+  accentContent?: string;
+  neutral?: string;
+  neutralContent?: string;
+  info?: string;
+  infoContent?: string;
+  success?: string;
+  successContent?: string;
+  warning?: string;
+  warningContent?: string;
+  error?: string;
+  errorContent?: string;
+};
+
+export type DesignSystem = {
+  _id: string;
+  _type: "designSystem";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  light?: ThemeColors;
+  dark?: ThemeColors;
+};
+
 export type LinkReference = {
   _ref: string;
   _type: "reference";
@@ -669,6 +703,8 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
+  | ThemeColors
+  | DesignSystem
   | LinkReference
   | CtaSection
   | Technology
@@ -882,6 +918,14 @@ export type GET_LINKS_QUERY_RESULT = Array<{
   url?: string;
   icon?: Icon;
 }>;
+
+// Source: sanity/lib/designSystem/getDesignSystem.ts
+// Variable: DESIGN_SYSTEM_QUERY
+// Query: *[_type == "designSystem" && _id == "designSystem"][0]{    light,    dark  }
+export type DESIGN_SYSTEM_QUERY_RESULT = {
+  light: ThemeColors | null;
+  dark: ThemeColors | null;
+} | null;
 
 // Source: sanity/lib/homepage/getHomepage.ts
 // Variable: homepageQuery
@@ -1240,6 +1284,7 @@ declare global {
     '\n    *[\n      _type == "post" && slug.current == $slug\n    ] | order(publishedAt asc)[0]\n  ': POST_BY_SLUG_QUERY_RESULT;
     '\n  *[\n    _type == "siteSettings"\n    && _id == "siteSettings"\n  ][0] {\n    ...,\n    headerLinks[]-> {\n      ...,\n      icon {\n        ...\n      }\n    },\n    footerColumns[] {\n      ...,\n      links[]-> {\n        ...,\n        icon {\n          ...\n        }\n      }\n    }\n  }\n': GET_CONFIG_QUERY_RESULT;
     '\n    *[\n      _type == "link"\n    ] | order(name asc)\n  ': GET_LINKS_QUERY_RESULT;
+    '\n  *[_type == "designSystem" && _id == "designSystem"][0]{\n    light,\n    dark\n  }\n': DESIGN_SYSTEM_QUERY_RESULT;
     '\n  *[_type == "homepage" && _id == "homepage"][0] {\n    heroSection {\n      badgeEnabled,\n      badgeText,\n      title,\n      subtitle,\n      image,\n      primaryCta-> {\n        title,\n        slug,\n        url,\n        icon\n      },\n      secondaryCta-> {\n        title,\n        slug,\n        url,\n        icon\n      }\n    },\n    servicesTitle,\n    servicesSubtitle,\n    services[] {\n      _type,\n      title,\n      description,\n      icon\n    },\n    techStackTitle,\n    techStackSubtitle,\n    techStack[] {\n      _type,\n      name,\n      icon,\n      level,\n      experience,\n      projects\n    },\n    selectedWorkTitle,\n    selectedWorkSubtitle,\n    selectedWorkCount,\n    ctaSection {\n      title,\n      subtitle,\n      primaryCta-> {\n        title,\n        slug,\n        url,\n        icon\n      },\n      secondaryCta-> {\n        title,\n        slug,\n        url,\n        icon\n      }\n    },\n    pageBuilder[] {\n      _key,\n      _type,\n      _type == "hero" => {\n        ...,\n      },\n      _type == "splitImage" => {\n        ...,\n      },\n      _type == "features" => {\n        ...,\n      },\n      _type == "faqs" => {\n        ...,\n        faqs[]->\n      },\n      _type == "grid" => {\n        ...,\n        components[]-> {\n          ...,\n          action[]->\n        }\n      },\n      _type == "textBlock" => {\n        ...,\n      }\n    }\n  }\n': HomepageQueryResult;
     '\n    *[_type == "page"]\n': GET_ALL_PAGES_QUERY_RESULT;
     '\n    *[_type == "page" && slug.current == $slug][0]{\n      ...,\n      content[] {\n        _key,\n        _type,\n        _type == "hero" => {\n          ...,\n        },\n        _type == "splitImage" => {\n          ...,\n        },\n        _type == "features" => {\n          ...,\n        },\n        _type == "faqs" => {\n          ...,\n          faqs[]->\n        },\n        _type == "grid" => {\n          ...,\n          components[]-> {\n            ...,\n            action[]->,\n          }\n        },\n        _type == "textBlock" => {\n          ...,\n        }\n      }\n    }\n': GET_PAGE_DATA_BY_SLUG_QUERY_RESULT;

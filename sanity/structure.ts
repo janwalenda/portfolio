@@ -1,5 +1,5 @@
 import type { StructureResolver } from "sanity/structure";
-import { HomeIcon, Settings2Icon } from "lucide-react";
+import { HomeIcon, PaletteIcon, Settings2Icon } from "lucide-react";
 
 // https://www.sanity.io/docs/structure-builder-cheat-sheet
 export const structure: StructureResolver = (S) =>
@@ -15,6 +15,12 @@ export const structure: StructureResolver = (S) =>
         .icon(Settings2Icon)
         .child(
           S.document().schemaType("siteSettings").documentId("siteSettings"),
+        ),
+      S.listItem()
+        .title("Design System")
+        .icon(PaletteIcon)
+        .child(
+          S.document().schemaType("designSystem").documentId("designSystem"),
         ),
       S.divider(),
       S.documentTypeListItem("post").title("Posts"),
@@ -35,6 +41,7 @@ export const structure: StructureResolver = (S) =>
             "faq",
             "siteSettings",
             "homepage",
+            "designSystem",
             "header",
             "footerColBuilder",
             "gridBuilder",

@@ -39,7 +39,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { config, pages, posts, structuredData } =
+  const { config, pages, posts, designSystem, structuredData } =
     await getPortfolioLayoutData();
 
   return (
@@ -52,6 +52,7 @@ export default async function RootLayout({
         config={config}
         pages={pages}
         posts={posts}
+        designSystem={designSystem}
         structuredData={structuredData}
       >
         {children}

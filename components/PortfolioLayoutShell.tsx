@@ -4,8 +4,10 @@ import {
   type GET_ALL_PAGES_QUERY_RESULT,
   type GET_ALL_POSTS_QUERY_ASC_RESULT,
   type GET_CONFIG_QUERY_RESULT,
+  type DESIGN_SYSTEM_QUERY_RESULT,
 } from "@/sanity.types";
 import CommandMenu from "./CommandMenu";
+import DesignSystemStyle from "./DesignSystemStyle";
 import { DisableDraftMode } from "./DisableDraftMode";
 import Footer from "./Footer";
 import GoatCounter from "./GoatCounter";
@@ -21,18 +23,24 @@ export default async function PortfolioLayoutShell({
   config,
   pages,
   posts,
+  designSystem,
   structuredData,
 }: {
   children: React.ReactNode;
   config: GET_CONFIG_QUERY_RESULT;
   pages: GET_ALL_PAGES_QUERY_RESULT;
   posts: GET_ALL_POSTS_QUERY_ASC_RESULT;
+  designSystem: DESIGN_SYSTEM_QUERY_RESULT;
   structuredData: Record<string, unknown>[];
 }) {
   const isDraftMode = (await draftMode()).isEnabled;
 
   return (
     <body className={cn("font-roboto", "antialiased relative")}>
+      <DesignSystemStyle
+        light={designSystem?.light}
+        dark={designSystem?.dark}
+      />
       <ThemeProvider>
         <JsonLd data={structuredData} />
         {config && <Header config={config} />}

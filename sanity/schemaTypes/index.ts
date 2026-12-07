@@ -24,6 +24,8 @@ import { serviceType } from "./serviceType";
 import { technologyType } from "./technologyType";
 import { ctaSectionType } from "./ctaSectionType";
 import { calloutType } from "./calloutType";
+import { designSystemType } from "./designSystemType";
+import { themeColorsType } from "./themeColorsType";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -53,5 +55,8 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     serviceType,
     technologyType,
     ctaSectionType,
+    // Design system
+    designSystemType,
+    themeColorsType,
   ],
 };
