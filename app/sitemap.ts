@@ -2,6 +2,10 @@ import type { MetadataRoute } from "next";
 import { getAllPages } from "@/sanity/lib/page/getAllPages";
 import { getAllPosts } from "@/sanity/lib/blog/getAllPosts";
 
+// Sanity content must not be served from the Next.js data cache: next-sanity
+// only revalidates it through an open browser, so publishes could go unseen.
+export const dynamic = "force-dynamic";
+
 const SITE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://janwalenda.de";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

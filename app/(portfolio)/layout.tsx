@@ -27,6 +27,10 @@ const roboto = Roboto_Mono({
 
 export const generateMetadata = getPortfolioMetadata;
 
+// Sanity content must not be served from the Next.js data cache: next-sanity
+// only revalidates it through an open browser, so publishes could go unseen.
+export const dynamic = "force-dynamic";
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,

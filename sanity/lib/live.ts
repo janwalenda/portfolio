@@ -30,9 +30,11 @@ export const { SanityLive } = live;
  * content for visitors and the perspective chosen in the Studio (drafts by
  * default) while draft mode is enabled, so the preview shows unpublished edits.
  *
- * It also opts the calling route into request-time rendering, which replaces
- * the `fetchOptions: { revalidate: 0 }` option that next-sanity 13 removed, so
- * published content still shows up on the next request.
+ * It also opts the calling route into request-time rendering. That alone does
+ * not bypass the Next.js data cache, where next-sanity 13 stores results until
+ * an open browser reports a change; routes that fetch Sanity content therefore
+ * set `export const dynamic = "force-dynamic"`, which replaces the removed
+ * `fetchOptions: { revalidate: 0 }` and serves published content immediately.
  */
 export async function sanityFetch<const QueryString extends string>(
   options: Omit<Parameters<typeof live.sanityFetch<QueryString>>[0], "stega">,
