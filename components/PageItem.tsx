@@ -3,6 +3,7 @@ import ContentSplitImage from "./ContentSplitImage";
 import ContentFeatures from "./ContentFeatures";
 import ContentFaqs from "./ContentFaqs";
 import ContentTextBlock from "./ContentTextBlock";
+import ContactForm from "./ContactForm";
 import GridItem, { type CardWithExpandedAction } from "./GridItem";
 import { type PageItemProps } from "../lib/pageItemTypes";
 
@@ -58,6 +59,17 @@ export default function PageItem({
           key={content._key}
           {...content}
           hideTitle={hideTextBlockTitle}
+        />
+      );
+    }
+
+    case "contactForm": {
+      return (
+        <ContactForm
+          key={content._key}
+          title={content.title}
+          intro={content.intro}
+          successMessage={content.successMessage}
         />
       );
     }

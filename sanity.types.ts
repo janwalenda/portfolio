@@ -151,6 +151,9 @@ export type PageBuilder = Array<
   | ({
       _key: string;
     } & TextBlock)
+  | ({
+      _key: string;
+    } & ContactForm)
 >;
 
 export type Icon = {
@@ -243,6 +246,13 @@ export type Grid = {
       _key: string;
     } & CardReference
   >;
+};
+
+export type ContactForm = {
+  _type: "contactForm";
+  title?: string;
+  intro?: string;
+  successMessage?: string;
 };
 
 export type TextBlock = {
@@ -721,6 +731,7 @@ export type AllSanitySchemaTypes =
   | FooterColBuilder
   | CardReference
   | Grid
+  | ContactForm
   | TextBlock
   | Card
   | AuthorReference
@@ -996,6 +1007,10 @@ export type HomepageQueryResult = {
   pageBuilder: Array<
     | {
         _key: string;
+        _type: "contactForm";
+      }
+    | {
+        _key: string;
         _type: "faqs";
         title?: string;
         faqs: Array<{
@@ -1130,7 +1145,7 @@ export type GET_ALL_PAGES_QUERY_RESULT = Array<{
 
 // Source: sanity/lib/page/getPageBySlug.ts
 // Variable: GET_PAGE_DATA_BY_SLUG_QUERY
-// Query: *[_type == "page" && slug.current == $slug][0]{      ...,      content[] {        _key,        _type,        _type == "hero" => {          ...,        },        _type == "splitImage" => {          ...,        },        _type == "features" => {          ...,        },        _type == "faqs" => {          ...,          faqs[]->        },        _type == "grid" => {          ...,          components[]-> {            ...,            action[]->,          }        },        _type == "textBlock" => {          ...,        }      }    }
+// Query: *[_type == "page" && slug.current == $slug][0]{      ...,      content[] {        _key,        _type,        _type == "hero" => {          ...,        },        _type == "splitImage" => {          ...,        },        _type == "features" => {          ...,        },        _type == "faqs" => {          ...,          faqs[]->        },        _type == "grid" => {          ...,          components[]-> {            ...,            action[]->,          }        },        _type == "textBlock" => {          ...,        },        _type == "contactForm" => {          ...,        }      }    }
 export type GET_PAGE_DATA_BY_SLUG_QUERY_RESULT = {
   _id: string;
   _type: "page";
@@ -1140,6 +1155,13 @@ export type GET_PAGE_DATA_BY_SLUG_QUERY_RESULT = {
   title?: string;
   slug?: Slug;
   content: Array<
+    | {
+        _key: string;
+        _type: "contactForm";
+        title?: string;
+        intro?: string;
+        successMessage?: string;
+      }
     | {
         _key: string;
         _type: "faqs";
@@ -1287,7 +1309,7 @@ declare global {
     '\n  *[_type == "designSystem" && _id == "designSystem"][0]{\n    light,\n    dark\n  }\n': DESIGN_SYSTEM_QUERY_RESULT;
     '\n  *[_type == "homepage" && _id == "homepage"][0] {\n    heroSection {\n      badgeEnabled,\n      badgeText,\n      title,\n      subtitle,\n      image,\n      primaryCta-> {\n        title,\n        slug,\n        url,\n        icon\n      },\n      secondaryCta-> {\n        title,\n        slug,\n        url,\n        icon\n      }\n    },\n    servicesTitle,\n    servicesSubtitle,\n    services[] {\n      _type,\n      title,\n      description,\n      icon\n    },\n    techStackTitle,\n    techStackSubtitle,\n    techStack[] {\n      _type,\n      name,\n      icon,\n      level,\n      experience,\n      projects\n    },\n    selectedWorkTitle,\n    selectedWorkSubtitle,\n    selectedWorkCount,\n    ctaSection {\n      title,\n      subtitle,\n      primaryCta-> {\n        title,\n        slug,\n        url,\n        icon\n      },\n      secondaryCta-> {\n        title,\n        slug,\n        url,\n        icon\n      }\n    },\n    pageBuilder[] {\n      _key,\n      _type,\n      _type == "hero" => {\n        ...,\n      },\n      _type == "splitImage" => {\n        ...,\n      },\n      _type == "features" => {\n        ...,\n      },\n      _type == "faqs" => {\n        ...,\n        faqs[]->\n      },\n      _type == "grid" => {\n        ...,\n        components[]-> {\n          ...,\n          action[]->\n        }\n      },\n      _type == "textBlock" => {\n        ...,\n      }\n    }\n  }\n': HomepageQueryResult;
     '\n    *[_type == "page"]\n': GET_ALL_PAGES_QUERY_RESULT;
-    '\n    *[_type == "page" && slug.current == $slug][0]{\n      ...,\n      content[] {\n        _key,\n        _type,\n        _type == "hero" => {\n          ...,\n        },\n        _type == "splitImage" => {\n          ...,\n        },\n        _type == "features" => {\n          ...,\n        },\n        _type == "faqs" => {\n          ...,\n          faqs[]->\n        },\n        _type == "grid" => {\n          ...,\n          components[]-> {\n            ...,\n            action[]->,\n          }\n        },\n        _type == "textBlock" => {\n          ...,\n        }\n      }\n    }\n': GET_PAGE_DATA_BY_SLUG_QUERY_RESULT;
+    '\n    *[_type == "page" && slug.current == $slug][0]{\n      ...,\n      content[] {\n        _key,\n        _type,\n        _type == "hero" => {\n          ...,\n        },\n        _type == "splitImage" => {\n          ...,\n        },\n        _type == "features" => {\n          ...,\n        },\n        _type == "faqs" => {\n          ...,\n          faqs[]->\n        },\n        _type == "grid" => {\n          ...,\n          components[]-> {\n            ...,\n            action[]->,\n          }\n        },\n        _type == "textBlock" => {\n          ...,\n        },\n        _type == "contactForm" => {\n          ...,\n        }\n      }\n    }\n': GET_PAGE_DATA_BY_SLUG_QUERY_RESULT;
     '\n  *[_type == "seasonEvent" && defined(_id) && id == $id][0]\n': GET_ACTIVE_SEASON_EVENT_BY_ID_RESULT;
   }
 }

@@ -97,5 +97,12 @@ export type PageItemProps = {
         _type: "textBlock";
         title?: string;
         text?: BlockContent;
+      }
+    | {
+        _key: string;
+        _type: "contactForm";
+        title?: string;
+        intro?: string;
+        successMessage?: string;
       };
 };
