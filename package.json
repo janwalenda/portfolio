@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "prebuild": "npm run lint -- --fix && npm run format:check",
+    "prebuild": "npm run lint -- --fix && npm run format:check && npm run forms:generate",
+    "forms:generate": "node scripts/generate-netlify-forms.mts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

@@ -3,6 +3,7 @@ import ContentSplitImage from "./ContentSplitImage";
 import ContentFeatures from "./ContentFeatures";
 import ContentFaqs from "./ContentFaqs";
 import ContentTextBlock from "./ContentTextBlock";
+import FormSection from "./form/FormSection";
 import GridItem, { type CardWithExpandedAction } from "./GridItem";
 import { type PageItemProps } from "../lib/pageItemTypes";
 
@@ -58,6 +59,17 @@ export default function PageItem({
           key={content._key}
           {...content}
           hideTitle={hideTextBlockTitle}
+        />
+      );
+    }
+
+    case "formSection": {
+      return (
+        <FormSection
+          key={content._key}
+          title={content.title}
+          intro={content.intro}
+          form={content.form}
         />
       );
     }

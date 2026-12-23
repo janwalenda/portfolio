@@ -24,6 +24,9 @@ import { serviceType } from "./serviceType";
 import { technologyType } from "./technologyType";
 import { ctaSectionType } from "./ctaSectionType";
 import { calloutType } from "./calloutType";
+import { formType } from "./formType";
+import { formFieldType } from "./formFieldType";
+import { formSectionType } from "./formSectionType";
 import { designSystemType } from "./designSystemType";
 import { themeColorsType } from "./themeColorsType";
 
@@ -45,6 +48,9 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     postType,
     cardType,
     textBlockType,
+    formType,
+    formFieldType,
+    formSectionType,
     gridType,
     footerColBuilderType,
     seoType,
