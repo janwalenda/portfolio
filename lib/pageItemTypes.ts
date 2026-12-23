@@ -5,6 +5,7 @@ import {
   type SanityImageHotspot,
   type internalGroqTypeReferenceTo,
 } from "@/sanity.types";
+import { type FormDef } from "./formFields";
 
 export type PageItemProps = {
   content:
@@ -100,9 +101,9 @@ export type PageItemProps = {
       }
     | {
         _key: string;
-        _type: "contactForm";
+        _type: "formSection";
         title?: string;
         intro?: string;
-        successMessage?: string;
+        form?: FormDef | null;
       };
 };

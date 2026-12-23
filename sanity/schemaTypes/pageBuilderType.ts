@@ -37,9 +37,9 @@ export const pageBuilderType = defineType({
       type: "textBlock",
     }),
     defineArrayMember({
-      title: "Contact Form",
-      name: "contactForm",
-      type: "contactForm",
+      title: "Form",
+      name: "formSection",
+      type: "formSection",
     }),
   ],
 });

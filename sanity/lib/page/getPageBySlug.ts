@@ -31,8 +31,16 @@ const GET_PAGE_DATA_BY_SLUG_QUERY = defineQuery(`
         _type == "textBlock" => {
           ...,
         },
-        _type == "contactForm" => {
+        _type == "formSection" => {
           ...,
+          form->{
+            title,
+            "formName": formName.current,
+            fields,
+            submitLabel,
+            successMessage,
+            privacyConsent
+          }
         }
       }
     }

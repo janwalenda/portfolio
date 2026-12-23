@@ -29,6 +29,7 @@ export const structure: StructureResolver = (S) =>
       S.divider(),
       S.documentTypeListItem("page").title("Pages"),
       S.documentTypeListItem("faq").title("FAQs"),
+      S.documentTypeListItem("form").title("Forms"),
       S.divider(),
       ...S.documentTypeListItems().filter(
         (item) =>
@@ -39,6 +40,7 @@ export const structure: StructureResolver = (S) =>
             "author",
             "page",
             "faq",
+            "form",
             "siteSettings",
             "homepage",
             "designSystem",
